@@ -1,17 +1,16 @@
 {
-  "name": "نظام إدارة الزبائن",
+  "name": "Harbnoush Network",
   "short_name": "الزبائن",
-  "description": "نظام متكامل لإدارة الزبائن والدفعات - يعمل بدون إنترنت",
-  "start_url": "./login.html",
+  "description": "نظام متكامل لإدارة الزبائن والدفعات والديون - يعمل بدون إنترنت",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1e1b4b",
-  "theme_color": "#4f46e5",
+  "background_color": "#080c1c",
+  "theme_color": "#080c1c",
   "orientation": "portrait-primary",
   "categories": ["business", "productivity"],
   "lang": "ar",
   "dir": "rtl",
-
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -26,5 +25,4 @@
       "purpose": "any maskable"
     }
   ]
-
 }

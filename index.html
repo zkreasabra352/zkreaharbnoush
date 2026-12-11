@@ -1,302 +1,125 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Harbnoush Network</title><meta name="theme-color" content="#080c1c"><link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--bg:#080c1c;--s:#101733;--s2:#182046;--bd:#26305f;--tx:#e9edff;--mu:#8b96c9;--p:#7c5cff;--c:#22d3ee;--ok:#34d399;--wa:#fbbf24;--er:#fb7185;--g:linear-gradient(135deg,#7c5cff,#22d3ee)}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;background-image:radial-gradient(800px 420px at 90% -5%,#7c5cff33,transparent 60%),radial-gradient(600px 400px at 0 100%,#22d3ee22,transparent 60%);background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none;cursor:pointer}
+.side{position:fixed;inset:0 0 0 auto;width:228px;background:#0a0f26e6;backdrop-filter:blur(18px);border-left:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40}
+.lg{display:flex;align-items:center;gap:10px;font-size:1.2rem;margin-bottom:18px}.lg i{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--g);font-style:normal;box-shadow:0 8px 22px #7c5cff66}
+.side nav{display:flex;flex-direction:column;gap:6px}.side nav a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;color:var(--mu);font-weight:600;transition:.2s}
+.side nav a:hover{background:var(--s2);color:#fff}.side nav a.on{background:var(--g);color:#fff;box-shadow:0 8px 22px #7c5cff55}.side small{margin-top:auto;color:var(--mu);word-break:break-all;font-size:.75rem}
+main{margin-right:228px;min-height:100vh}.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#080c1cd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.top h1{font-size:1.25rem;font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}#v{padding:22px 24px 40px;max-width:1300px;margin:auto}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}.sc{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}.sc:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--g)}.sc.r:before{background:linear-gradient(90deg,var(--er),var(--wa))}
+.sc span{color:var(--mu);font-size:.85rem}.sc b{display:block;font-size:1.7rem;font-weight:800;margin-top:2px}
+.tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tb input[type=search],.tb input[type=date]{flex:1;min-width:190px}
+input:not([type=checkbox]),textarea{background:#ffffff12;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;outline:0;width:100%;transition:.2s;color-scheme:dark}input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 4px #22d3ee22}
+.b{border:1px solid var(--bd);background:var(--s2);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}.b:hover{transform:translateY(-1px);background:#232d63}.b:active{transform:scale(.97)}.b.p{background:var(--g);border:0;color:#fff;box-shadow:0 8px 20px #7c5cff55}.b.d{color:var(--er);border-color:#fb718566}.b.s{padding:6px 10px}.b:disabled{opacity:.5}
+.chips{display:flex;gap:8px;overflow-x:auto}.ch{border:1px solid var(--bd);background:transparent;border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap}.ch.on{background:var(--g);border:0;color:#fff}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:18px;overflow:auto}table{width:100%;border-collapse:collapse}th{background:#7c5cff2e;padding:13px 12px;text-align:start;font-weight:700;white-space:nowrap}td{padding:12px;border-bottom:1px solid var(--bd);vertical-align:middle}tbody tr:hover td{background:#7c5cff1c}tr[data-id]{cursor:pointer}td.k,th.k{width:46px}.nm{min-width:210px}td.a{white-space:nowrap}
+input[type=checkbox]{appearance:none;width:20px;height:20px;border-radius:7px;border:2px solid #ffffff55;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}input[type=checkbox]:checked{background:var(--g);border-color:transparent}input[type=checkbox]:checked:after{content:"✓";font-size:13px;font-weight:800}
+.bd{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:700}.bd.o{background:#34d39926;color:var(--ok)}.bd.r{background:#fb718526;color:var(--er)}.bd.w{background:#fbbf2426;color:var(--wa)}.mu{color:var(--mu)}.em{text-align:center;padding:36px;color:var(--mu)}
+.sb{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0e1331f2;border:1px solid var(--bd);border-radius:18px;padding:10px 16px;display:none;gap:10px;align-items:center;z-index:60;box-shadow:0 20px 60px #000a}.sb.on{display:flex}
+.ov{position:fixed;inset:0;background:#030512b3;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:14px}.md{background:#0e1331;border:1px solid var(--bd);border-radius:22px;width:min(460px,100%);max-height:92vh;overflow:auto;padding:22px;animation:pop .2s}@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.md h3{margin-bottom:14px}.mb{display:grid;gap:12px}.mb label{display:grid;gap:5px;color:var(--mu);font-size:.85rem;font-weight:600}.mb .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mf{display:flex;gap:10px;margin-top:16px}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);background:#0e1331;border:1px solid var(--bd);border-radius:14px;padding:11px 20px;z-index:300;transition:.3s;box-shadow:0 14px 40px #000a;font-weight:600}#toast.on{transform:translate(-50%,0)}#toast.er{border-color:var(--er)}#toast.ok{border-color:var(--ok)}#toast.wa{border-color:var(--wa)}
+.lo{min-height:100vh;display:grid;place-items:center;padding:16px}.lc{width:min(400px,100%);background:var(--s);border:1px solid var(--bd);border-radius:24px;padding:32px;display:grid;gap:14px;text-align:center}.lc h2{font-size:1.5rem}.lc .er{color:var(--er);min-height:1.4em;font-size:.9rem}
+.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.hd h2{flex:1;font-size:1.3rem}.tabs{display:flex;gap:8px;margin-bottom:14px}.ph{display:none}
+@media(max-width:760px){.side{inset:auto 0 0 0;width:100%;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--bd)}.lg,.side small{display:none}.side nav{flex-direction:row;width:100%;justify-content:space-around}.side nav a{flex-direction:column;gap:2px;font-size:.7rem;padding:6px 12px}
+main{margin:0 0 76px}.top{padding:12px 14px}#v{padding:14px}thead{display:none}table,tbody,tr,td{display:block}tbody tr{border-bottom:1px solid var(--bd);padding:6px 0}td{display:flex;justify-content:space-between;gap:12px;border:0;padding:7px 14px;text-align:end}td:before{content:attr(data-l);color:var(--mu);font-weight:600;flex:none}td.k{width:auto;justify-content:flex-start}td.k:before{content:none}.sb{bottom:88px;max-width:94vw}.ov{place-items:end center;padding:0}.md{border-radius:22px 22px 0 0;width:100%}.mb .g2{grid-template-columns:1fr}}
+@media print{.side,.top,.tb,.tabs,.hd .b,.sb,#toast,.a,td.k,th.k{display:none!important}main{margin:0}body{background:#fff;color:#000}.card,td,th{background:#fff!important;color:#000!important;border-color:#bbb!important}.ph{display:block;text-align:center;font-weight:800;margin-bottom:10px}}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=(s,e=document)=>e.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+fd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?`${m[3]}-${m[2]}-${m[1]}`:esc(s)},ts=t=>{const d=t&&t.toDate?t.toDate():new Date(t);return isNaN(d)?0:d.getTime()},
+today=()=>new Date().toISOString().slice(0,10);
+firebase.initializeApp({apiKey:"AIzaSyDeKBkk7OjILKwmfNaNr1J-8c99WeRk_Y8",authDomain:"company-payments-system.firebaseapp.com",projectId:"company-payments-system",storageBucket:"company-payments-system.firebasestorage.app",messagingSenderId:"827863505736",appId:"1:827863505736:web:2d924cfcc7c3a45415b17d"});
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue,col=n=>db.collection(n);
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+let U=[],un=[],uU=null,tT;
+const toast=(m,t='ok')=>{const e=$('#toast');e.textContent=m;e.className='on '+t;clearTimeout(tT);tT=setTimeout(()=>e.className='',2800)};
+const log=(action,customerId,customerName,details={})=>col('logs').add({action,userEmail:auth.currentUser?.email||'',customerId:customerId||'',customerName:customerName||'',details,timestamp:new Date().toISOString()}).catch(()=>{});
+function modal(title,body,save){const m=document.createElement('div');m.className='ov';m.innerHTML=`<form class="md"><h3>${title}</h3><div class="mb">${body}</div><div class="mf"><button class="b p" style="flex:1">حفظ</button><button class="b" type="button" data-x>إلغاء</button></div></form>`;document.body.append(m);const close=()=>{m.remove();removeEventListener('keydown',k)},k=e=>e.key=='Escape'&&close();addEventListener('keydown',k);
+m.onclick=e=>{if(e.target==m||e.target.dataset.x!=null)close()};m.firstChild.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.submitter;b.disabled=true;try{if(await save(f)!==false)close()}catch(x){toast('خطأ: '+x.message,'er')}b.disabled=false};setTimeout(()=>$('input',m)?.focus(),60)}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الزبائن</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+/* ---------- الدخول ---------- */
+auth.onAuthStateChanged(u=>{un.forEach(f=>f());un=[];uU&&uU();if(!u){$('#app').innerHTML=`<div class="lo"><form class="lc" id="lf"><div style="font-size:2.4rem">⚡</div><h2>Harbnoush Network</h2><input type="email" name="e" placeholder="البريد الإلكتروني" required autocomplete="username"><input type="password" name="p" placeholder="كلمة المرور" required autocomplete="current-password"><div class="er" id="le"></div><button class="b p">تسجيل الدخول</button></form></div>`;
+$('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target;try{await auth.signInWithEmailAndPassword(f.e.value.trim(),f.p.value)}catch{$('#le').textContent='بيانات الدخول غير صحيحة'}};return}
+$('#app').innerHTML=`<aside class="side"><div class="lg"><i>⚡</i><b>Harbnoush</b></div><nav><a href="#/" data-r="">👥<span>الزبائن</span></a><a href="#/reports" data-r="reports">📊<span>التقارير</span></a><a href="#/logs" data-r="logs">🧾<span>السجلات</span></a><a id="out">🚪<span>خروج</span></a></nav><small>${esc(u.email)}</small></aside><main><header class="top"><h1 id="ttl"></h1><span class="mu" id="net"></span></header><div id="v"></div></main><div class="sb" id="sb"></div>`;
+$('#out').onclick=()=>auth.signOut();
+uU=col('users').onSnapshot(s=>{U=s.docs.map(d=>{const x=d.data();return{id:d.id,...x,_s:((x.nameAr||'')+' '+(x.nameEn||'')).toLowerCase()}});counters(s.docs);nav(true)},e=>toast('تعذر تحميل الزبائن','er'));nav()});
+addEventListener('online',()=>$('#net')&&($('#net').textContent=''));addEventListener('offline',()=>$('#net')&&($('#net').textContent='⚠️ بدون إنترنت'));
+let bf=false;async function counters(docs){if(bf||!docs.some(d=>d.data().paymentsCount===undefined)||!navigator.onLine)return;bf=true;try{toast('⏳ تجهيز التسريع لمرة واحدة...','wa');const[p,d]=await Promise.all([db.collectionGroup('payments').get(),col('debts').get()]),pc={},la={},dc={};
+p.forEach(x=>{const a=x.ref.path.split('/');if(a[0]!='users')return;pc[a[1]]=(pc[a[1]]||0)+1;const t=(x.data().paymentDate||'').slice(0,10);if(t>(la[a[1]]||''))la[a[1]]=t});d.forEach(x=>{const c=x.data().customerId;c&&(dc[c]=(dc[c]||0)+1)});
+const td=docs.filter(x=>x.data().paymentsCount===undefined);for(let i=0;i<td.length;i+=400){const b=db.batch();td.slice(i,i+400).forEach(x=>b.update(x.ref,{paymentsCount:pc[x.id]||0,debtsCount:dc[x.id]||0,lastPaymentDate:la[x.id]||''}));await b.commit()}toast('✅ تم تجهيز التسريع')}catch(e){bf=false}}
 
-    <!-- Firebase SDK (الترتيب مهم) -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+/* ---------- التوجيه ---------- */
+let R0='';function nav(soft){const h=location.hash.slice(2).split('/'),r=h[0]||'';if(!$('#v'))return;
+if(soft&&R0==location.hash){if(r==''&&$('#tbd'))listC();else if(r=='c')hdrC();return}
+R0=location.hash;un.forEach(f=>f());un=[];document.querySelectorAll('.side nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r==(r=='c'?'':r)));$('#sb').className='sb';
+({'':vC,c:()=>vP(h[1]),reports:vR,logs:vL}[r]||vC)()}
+addEventListener('hashchange',()=>nav());
 
-    <!-- PWA -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#4f46e5">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+/* ---------- الزبائن ---------- */
+let lim=100,flt='all',q='',sel=new Set(),LC=[];
+const bdg=c=>c.paymentsCount===undefined?'<span class="bd w">…</span>':c.paymentsCount<=0?'<span class="bd r">⚠️ لم يدفع أبداً</span>':c.debtsCount>0?'<span class="bd w">عليه ديون</span>':'<span class="bd o">✓ مسجل دفعات</span>';
+function vC(){$('#ttl').textContent='إدارة الزبائن';sel.clear();$('#v').innerHTML=`<div class="st" id="st"></div><div class="tb"><input type="search" id="q" placeholder="🔍 ابحث بالاسم العربي أو الإنكليزي..." value="${esc(q)}"><div class="chips">${[['all','الكل'],['debt','عليهم ديون'],['nm','لم يدفعوا هذا الشهر'],['zero','لم يدفعوا أبداً']].map(([k,t])=>`<button class="ch ${flt==k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div><button class="b" id="ex">📥 تصدير</button><button class="b p" id="add">＋ زبون جديد</button></div><div class="card"><table><thead><tr><th class="k"><input type="checkbox" id="all"><th>الاسم العربي<th>English Name<th>الحالة<th>آخر دفعة<th>ملاحظات<th>الانضمام</tr></thead><tbody id="tbd"></tbody></table></div>`;
+let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.toLowerCase().trim();lim=100;listC()},150)};
+document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{flt=b.dataset.f;lim=100;document.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x==b));listC()});
+$('#add').onclick=()=>cm();$('#ex').onclick=exC;$('#all').onchange=e=>{document.querySelectorAll('.ck').forEach(c=>{c.checked=e.target.checked;e.target.checked?sel.add(c.value):sel.delete(c.value)});sbar()};
+$('#tbd').onclick=e=>{if(e.target.classList.contains('ck')){e.target.checked?sel.add(e.target.value):sel.delete(e.target.value);sbar();return}if(e.target.closest('.mr')){lim+=300;listC();return}const tr=e.target.closest('tr[data-id]');tr&&(location.hash='#/c/'+tr.dataset.id)};listC()}
+function listC(){const ym=today().slice(0,7),L=LC=U.filter(c=>(!q||c._s.includes(q))&&(flt=='all'||(flt=='debt'?c.debtsCount>0:flt=='zero'?c.paymentsCount===0:!(c.lastPaymentDate||'').startsWith(ym))));
+$('#st').innerHTML=`<div class="sc"><span>إجمالي الزبائن</span><b>${U.length}</b></div><div class="sc"><span>عليهم ديون</span><b>${U.filter(c=>c.debtsCount>0).length}</b></div><div class="sc"><span>دفعوا هذا الشهر</span><b>${U.filter(c=>(c.lastPaymentDate||'').startsWith(ym)).length}</b></div><div class="sc r"><span>لم يدفعوا أبداً</span><b>${U.filter(c=>c.paymentsCount===0).length}</b></div>`;
+$('#ttl').textContent=`إدارة الزبائن · ${L.length}/${U.length}`;
+$('#tbd').innerHTML=L.slice(0,lim).map(c=>`<tr data-id="${c.id}"><td class="k"><input type="checkbox" class="ck" value="${c.id}" ${sel.has(c.id)?'checked':''}><td data-l="الاسم" style="font-weight:700">${esc(c.nameAr)}<td data-l="English" class="mu">${esc(c.nameEn)}<td data-l="الحالة">${bdg(c)}<td data-l="آخر دفعة">${c.lastPaymentDate?fd(c.lastPaymentDate):'-'}<td data-l="ملاحظات" class="mu">${esc(c.note)||'-'}<td data-l="الانضمام">${fd(c.createdAt)}</tr>`).join('')+(L.length>lim?`<tr class="mr"><td colspan="7" class="em"><button class="b p">عرض المزيد (${L.length-lim})</button></tr>`:'')||'<tr><td colspan="7" class="em">لا توجد نتائج</tr>'}
+function exC(){dl('زبائن_'+today(),'الاسم العربي,English,عدد الدفعات,آخر دفعة,ملاحظات',LC.map(c=>[c.nameAr,c.nameEn,c.paymentsCount,c.lastPaymentDate,c.note]))}
+function dl(n,h,rows){const c=v=>`"${String(v??'').replace(/"/g,'""')}"`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h+'\r\n'+rows.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=n+'.csv';a.click()}
+function sbar(){bar(sel,id=>cm(U.find(c=>c.id==id)),delC)}
+function bar(S,ed,dl){const n=S.size,b=$('#sb');b.className='sb'+(n?' on':'');b.innerHTML=`<b>${n} محدد</b>${n==1?'<button class="b s" id="se">✏️ تعديل</button>':''}<button class="b s d" id="sd">🗑 حذف</button><button class="b s" id="sc">إلغاء</button>`;$('#sc').onclick=()=>{S.clear();document.querySelectorAll('.ck,.pk,#all,#pa').forEach(c=>c.checked=false);bar(S,ed,dl)};$('#sd').onclick=()=>dl([...S]);if(n==1)$('#se').onclick=()=>ed([...S][0])}
+function cm(c){modal(c?'تعديل زبون':'زبون جديد',`<label>الاسم بالعربي<input name="nameAr" required value="${esc(c?.nameAr)}"></label><label>الاسم بالإنكليزي<input name="nameEn" required value="${esc(c?.nameEn)}"></label><label>ملاحظات<textarea name="note" rows="3">${esc(c?.note)}</textarea></label>`,async f=>{const a=f.nameAr.trim(),e=f.nameEn.trim(),l=x=>(x||'').toLowerCase(),o=U.filter(u=>u.id!=c?.id);
+if(o.some(u=>l(u.nameAr)==l(a)))return toast('الاسم العربي موجود مسبقاً','er'),false;if(o.some(u=>l(u.nameEn)==l(e)))return toast('الاسم الإنكليزي موجود مسبقاً','er'),false;const d={nameAr:a,nameEn:e,note:f.note.trim()};
+if(c){await col('users').doc(c.id).update(d);log('editCustomer',c.id,a,d);toast('تم التعديل')}else{const r=await col('users').add({...d,createdAt:today(),paymentsCount:0,debtsCount:0,lastPaymentDate:''});log('addCustomer',r.id,a,d);toast('تمت الإضافة')}})}
+async function delC(ids){if(!confirm(`حذف ${ids.length} زبون مع كل دفعاتهم وديونهم؟`))return;try{for(const id of ids){const c=U.find(x=>x.id==id),[p,d]=await Promise.all([col('users').doc(id).collection('payments').get(),col('debts').where('customerId','==',id).get()]),rf=[...p.docs,...d.docs].map(x=>x.ref);rf.push(col('users').doc(id));
+for(let i=0;i<rf.length;i+=400){const b=db.batch();rf.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}log('deleteCustomer',id,c?.nameAr)}sel.clear();sbar();toast('تم الحذف')}catch(e){toast('خطأ في الحذف','er')}}
 
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js');
-        }
-    </script>
+/* ---------- صفحة الزبون: الدفعات والديون ---------- */
+let cid,tab='p',P=[],D=[],pf='';const ps=new Set();
+const cu=()=>U.find(c=>c.id==cid);
+function hdrC(){const c=cu();$('#ttl').textContent=c?c.nameAr:'...';$('#cn')&&($('#cn').textContent=(c?.nameAr||'')+(c?.nameEn?' · '+c.nameEn:''))}
+function vP(id){cid=id;P=[];D=[];ps.clear();$('#v').innerHTML=`<div class="ph">Harbnoush Network</div><div class="hd"><a class="b s" href="#/">→ رجوع</a><h2 id="cn"></h2><button class="b" onclick="print()">🖨 طباعة</button><button class="b p" id="ad">＋ إضافة</button></div><div class="tabs"><button class="ch" data-t="p">💰 الدفعات</button><button class="ch" data-t="d">📌 الديون</button></div><div class="tb" id="fl"></div><div class="card"><table id="tt"></table></div>`;hdrC();
+document.querySelectorAll('.tabs .ch').forEach(b=>b.onclick=()=>{tab=b.dataset.t;ps.clear();draw()});$('#ad').onclick=()=>tab=='p'?pm():dm();
+un.push(col('users').doc(id).collection('payments').orderBy('paymentDate','desc').onSnapshot(s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));draw()}));
+un.push(col('debts').where('customerId','==',id).onSnapshot(s=>{D=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ts(b.date)-ts(a.date));draw()}))}
+function draw(){document.querySelectorAll('.tabs .ch').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));const p=tab=='p',T=$('#tt');if(!T)return;const L=p?P.filter(x=>!pf||(x.paymentDate||'').slice(0,10)==pf):D;[...ps].forEach(i=>L.some(x=>x.id==i)||ps.delete(i));
+$('#fl').innerHTML=p?`<input type="date" id="pf" value="${pf}"><span class="mu">عدد الدفعات: ${P.length}</span>`:`<span class="mu">عدد الديون: ${D.length}</span>`;if(p)$('#pf').onchange=e=>{pf=e.target.value;draw()};
+const K=x=>`<td class="k"><input type="checkbox" class="pk" value="${x.id}" ${ps.has(x.id)?'checked':''}>`;
+T.innerHTML=p?`<thead><tr><th class="k"><input type="checkbox" id="pa"><th>المبلغ<th>الباقي<th>السرعة<th>ملاحظة<th>التاريخ</tr></thead><tbody>${L.map(x=>`<tr>${K(x)}<td data-l="المبلغ" style="font-weight:700">${esc(x.amount)}<td data-l="الباقي">${esc(x.remaining)||'-'}<td data-l="السرعة">${esc(x.speed)||'-'}<td data-l="ملاحظة">${esc(x.note)||'-'}<td data-l="التاريخ">${fd(x.paymentDate)}</tr>`).join('')||'<tr><td colspan="6" class="em">لا توجد دفعات</tr>'}</tbody>`
+:`<thead><tr><th class="k"><input type="checkbox" id="pa"><th>المبلغ<th>الكيبل<th>القطع<th>الماك<th>ملاحظة<th>التاريخ</tr></thead><tbody>${L.map(x=>`<tr>${K(x)}<td data-l="المبلغ" style="font-weight:700">${esc(x.amount)}<td data-l="الكيبل">${esc(x.cableShare)||'-'}<td data-l="القطع">${esc(x.cutShare)||'-'}<td data-l="الماك">${esc(x.macShare)||'-'}<td data-l="ملاحظة">${esc(x.noteShare)||'-'}<td data-l="التاريخ">${x.date?fd(x.date.toDate().toISOString()):''}</tr>`).join('')||'<tr><td colspan="7" class="em">لا توجد ديون</tr>'}</tbody>`;
+T.onclick=e=>{const t=e.target;if(t.classList.contains('pk'))t.checked?ps.add(t.value):ps.delete(t.value);else if(t.id=='pa')document.querySelectorAll('.pk').forEach(c=>{c.checked=t.checked;t.checked?ps.add(c.value):ps.delete(c.value)});else return;pbar()};pbar()}
+function pbar(){bar(ps,id=>tab=='p'?pm(P.find(x=>x.id==id)):dm(D.find(x=>x.id==id)),ids=>tab=='p'?dpm(ids):ddm(ids))}
+function pm(x){modal(x?'تعديل دفعة':'إضافة دفعة',`<label>المبلغ (نص حر مثل 10$+100 سوري)<input name="amount" required value="${esc((x||P[0])?.amount)}"></label><div class="g2"><label>الباقي<input name="remaining" value="${esc(x?.remaining)}"></label><label>السرعة<input name="speed" value="${esc((x||P[0])?.speed)}"></label></div><label>التاريخ<input type="date" name="paymentDate" required value="${esc(x?.paymentDate||today())}"></label><label>ملاحظة<input name="note" value="${esc(x?.note)}"></label>`,async f=>{const c=cu()||{},d={amount:f.amount.trim(),remaining:f.remaining.trim(),speed:f.speed.trim(),note:f.note.trim(),paymentDate:f.paymentDate,customerNameAr:c.nameAr||'',customerNameEn:c.nameEn||''},u=col('users').doc(cid);
+if(x){await u.collection('payments').doc(x.id).update(d);log('editPayment',cid,c.nameAr,d)}else{const r=u.collection('payments').doc(),b=db.batch();b.set(r,d);b.update(u,{paymentsCount:FV.increment(1),lastPaymentDate:d.paymentDate});await b.commit();log('addPayment',cid,c.nameAr,d)}toast('تم الحفظ')})}
+async function dpm(ids){if(!confirm(`حذف ${ids.length} دفعة؟`))return;const u=col('users').doc(cid),b=db.batch();ids.forEach(i=>b.delete(u.collection('payments').doc(i)));b.update(u,{paymentsCount:FV.increment(-ids.length)});try{await b.commit();log('deletePayment',cid,cu()?.nameAr,{count:ids.length});ps.clear();pbar();toast('تم الحذف')}catch{toast('خطأ في الحذف','er')}}
+function dm(x){modal(x?'تعديل دين':'إضافة دين',`<label>المبلغ<input name="amount" required value="${esc(x?.amount)}"></label><div class="g2"><label>نصي الكيبل<input name="cableShare" value="${esc(x?.cableShare)}"></label><label>نصي القطع<input name="cutShare" value="${esc(x?.cutShare)}"></label></div><div class="g2"><label>نصي الماك<input name="macShare" value="${esc(x?.macShare)}"></label><label>التاريخ<input type="date" name="date" required value="${x?.date?x.date.toDate().toISOString().slice(0,10):today()}"></label></div><label>ملاحظة<input name="noteShare" value="${esc(x?.noteShare)}"></label>`,async f=>{const d={customerId:cid,amount:f.amount.trim(),cableShare:f.cableShare.trim(),cutShare:f.cutShare.trim(),macShare:f.macShare.trim(),noteShare:f.noteShare.trim(),date:firebase.firestore.Timestamp.fromDate(new Date(f.date+'T12:00:00'))},n=cu()?.nameAr;
+if(x){await col('debts').doc(x.id).update(d);log('editDebt',cid,n,{amount:d.amount})}else{const b=db.batch();b.set(col('debts').doc(),{...d,createdAt:FV.serverTimestamp()});b.update(col('users').doc(cid),{debtsCount:FV.increment(1)});await b.commit();log('addDebt',cid,n,{amount:d.amount})}toast('تم الحفظ')})}
+async function ddm(ids){if(!confirm(`حذف ${ids.length} دين؟`))return;const b=db.batch();ids.forEach(i=>b.delete(col('debts').doc(i)));b.update(col('users').doc(cid),{debtsCount:FV.increment(-ids.length)});try{await b.commit();log('deleteDebt',cid,cu()?.nameAr,{count:ids.length});ps.clear();pbar();toast('تم الحذف')}catch{toast('خطأ في الحذف','er')}}
 
-    <style>
-        /* إخفاء المحتوى حتى يتم التحقق من تسجيل الدخول */
-        body {
-            display: none;
-        }
+/* ---------- التقارير ---------- */
+let RP=[];
+const RF=()=>{const k=($('#rs')?.value||'').toLowerCase().trim();return k?RP.filter(p=>((p.customerNameAr||'')+' '+(p.customerNameEn||'')+' '+(p.amount||'')+' '+(p.note||'')).toLowerCase().includes(k)):RP};
+function vR(){$('#ttl').textContent='التقارير';$('#v').innerHTML=`<div class="tb"><label class="mu">من <input type="date" id="rd" value="${today()}"></label><label class="mu">إلى <input type="date" id="rd2" value="${today()}"></label><input type="search" id="rs" placeholder="🔍 بحث داخل النتائج..."></div><div class="tb"><button class="b p" id="r1">عرض الفترة</button><button class="b" id="r2">كل الدفعات</button><button class="b" id="r3">📥 تصدير Excel</button><button class="b" onclick="print()">🖨 طباعة</button></div><div class="mu" id="rc" style="margin-bottom:10px"></div><div class="card"><table id="rt"></table></div>`;
+$('#r1').onclick=()=>run(0);$('#r2').onclick=()=>run(1);$('#r3').onclick=csv;let t;$('#rs').oninput=()=>{clearTimeout(t);t=setTimeout(drawR,150)};drawR()}
+async function run(all){const d=$('#rd').value,d2=$('#rd2').value||d;if(!all&&!d)return toast('اختر تاريخاً','wa');$('#rc').textContent='جاري التحميل...';try{let s;if(all)s=await db.collectionGroup('payments').get();else try{s=await db.collectionGroup('payments').where('paymentDate','>=',d).where('paymentDate','<=',d2+'\uf8ff').get()}catch{s=await db.collectionGroup('payments').get()}
+RP=s.docs.map(x=>x.data()).filter(p=>{const t=(p.paymentDate||'').slice(0,10);return all||(t>=d&&t<=d2)}).sort((a,b)=>(b.paymentDate||'').localeCompare(a.paymentDate||''));drawR()}catch(e){$('#rc').textContent='';toast('خطأ في جلب البيانات','er')}}
+function drawR(){const T=$('#rt');if(!T)return;const L=RF();$('#rc').textContent=RP.length?`عدد الدفعات: ${L.length}${L.length<RP.length?' من '+RP.length:''}`:'';T.innerHTML=`<thead><tr><th class="nm">الزبون<th>English<th>المبلغ<th>الباقي<th>السرعة<th>ملاحظة<th>التاريخ</tr></thead><tbody>${L.slice(0,1500).map(p=>`<tr><td data-l="الزبون" class="nm" style="font-weight:700">${esc(p.customerNameAr)}<td data-l="English" class="mu">${esc(p.customerNameEn)}<td data-l="المبلغ">${esc(p.amount)}<td data-l="الباقي">${esc(p.remaining)||'-'}<td data-l="السرعة">${esc(p.speed)||'-'}<td data-l="ملاحظة">${esc(p.note)||'-'}<td data-l="التاريخ">${fd(p.paymentDate)}</tr>`).join('')||'<tr><td colspan="7" class="em">اختر الفترة واضغط عرض</tr>'}</tbody>`}
+function csv(){const L=RF();if(!L.length)return toast('لا توجد بيانات','wa');dl('دفعات_'+today(),'الاسم العربي,English,المبلغ,الباقي,السرعة,ملاحظة,التاريخ',L.map(p=>[p.customerNameAr,p.customerNameEn,p.amount,p.remaining,p.speed,p.note,fd(p.paymentDate)]))}
 
-        body.loaded {
-            display: block;
-        }
-
-        .loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #1e1b4b;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-family: 'Cairo', sans-serif;
-        }
-    </style>
-</head>
-
-<body>
-    <!-- شاشة تحميل أثناء التحقق -->
-    <div id="loadingScreen" class="loading-screen">
-        <div style="text-align: center;">
-            <i class="fas fa-spinner fa-spin fa-3x"></i>
-            <p style="margin-top: 15px;">جاري التحقق من بيانات الدخول...</p>
-        </div>
-    </div>
-
-    <!-- محتوى النظام -->
-    <div id="appContent" style="display: none;">
-        <div id="selectionBar" class="selection-bar">
-            <div class="selection-info">
-                تم تحديد: <span id="selectedCount">0</span>
-            </div>
-            <div class="selection-actions">
-                <button class="btn btn-edit-alt" onclick="editSelected()">
-                    <i class="fas fa-pen"></i> تعديل
-                </button>
-                <button class="btn btn-danger-alt" onclick="deleteSelected()">
-                    <i class="fas fa-trash"></i> حذف المحدد
-                </button>
-                <button class="btn btn-secondary-alt" onclick="clearSelection()">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-
-        <div class="app-wrapper">
-            <aside class="sidebar">
-                <div class="logo">
-                    <i class="fas fa-shield-halved"></i>
-                    <span>لوحة التحكم</span>
-                </div>
-                <nav>
-                    <a href="index.html" class="active"><i class="fas fa-users"></i> الزبائن</a>
-                    <a href="reports.html"><i class="fas fa-chart-line"></i> التقارير</a>
-                    <a href="logs.html"><i class="fas fa-list"></i> السجلات</a>
-                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
-                </nav>
-            </aside>
-
-            <main class="main-content">
-                <header class="top-bar">
-
-                    <div class="user-info">إدارة قاعدة الزبائن</div>
-
-                    <div style="display:flex; align-items:center; gap:10px;">
-
-                        <button id="addCustomerBtn" class="btn btn-primary">
-                            <i class="fas fa-plus"></i> إضافة زبون جديد
-                        </button>
-
-                        <input type="text" id="customerSearch" placeholder="ابحث باسم الزبون..."
-                            style="padding:5px 10px; width:200px;">
-
-                        <span id="totalCustomers" style="font-weight:700;">العدد: 0</span>
-
-                        <!-- قائمة الحساب -->
-                        <div class="account-menu">
-                            <button id="accountBtn" class="account-btn">
-                                <i class="fas fa-user-circle"></i>
-                            </button>
-
-                            <div id="accountDropdown" class="account-dropdown">
-
-                                <div class="account-info">
-                                    <div id="accountName">...</div>
-                                    <div id="accountEmail">...</div>
-                                </div>
-
-                                <div class="account-divider"></div>
-
-                                <button onclick="logout()" class="logout-btn">
-                                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
-                                </button>
-
-                            </div>
-                        </div>
-
-                    </div>
-
-                </header>
-
-                <div class="container">
-                    <div class="card table-card">
-                        <div class="table-responsive">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th style="width: 50px;">
-                                            <input type="checkbox" id="selectAll" onclick="toggleSelectAll()">
-                                        </th>
-                                        <th>الاسم العربي</th>
-                                        <th>English Name</th>
-                                        <th>ملاحظات</th>
-                                        <th>تاريخ الانضمام</th>
-                                        <th>السجلات</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="customersTable">
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
-    </div>
-
-    <div id="customerModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="customerModalTitle">بيانات الزبون</h2>
-                <span class="modal-close" onclick="closeCustomerModal()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label>الاسم بالعربي</label>
-                    <input type="text" id="customerNameAr" placeholder="أدخل الاسم الكامل">
-                </div>
-                <div class="form-group">
-                    <label>الاسم بالإنكليزي</label>
-                    <input type="text" id="customerNameEn" placeholder="Full English Name">
-                </div>
-                <div class="form-group">
-                    <label>ملاحظات إضافية</label>
-                    <textarea id="customerNote" rows="3" placeholder="أي تفاصيل أخرى..."></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeCustomerModal()">إلغاء</button>
-                <button class="btn btn-primary" id="saveCustomerBtn">حفظ البيانات</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Firebase Config -->
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyDeKBkk7OjILKwmfNaNr1J-8c99WeRk_Y8",
-            authDomain: "company-payments-system.firebaseapp.com",
-            projectId: "company-payments-system",
-            storageBucket: "company-payments-system.firebasestorage.app",
-            messagingSenderId: "827863505736",
-            appId: "1:827863505736:web:2d924cfcc7c3a45415b17d",
-            measurementId: "G-0V1KLHFT35"
-        };
-
-        // تهيئة Firebase
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        const auth = firebase.auth();
-        const db = firebase.firestore();
-
-        // دالة التحقق من حالة الدخول
-        auth.onAuthStateChanged(user => {
-            const loadingScreen = document.getElementById('loadingScreen');
-            const appContent = document.getElementById('appContent');
-            const body = document.body;
-
-            if (user) {
-                // المستخدم مسجل دخول
-                loadingScreen.style.display = 'none';
-                appContent.style.display = 'block';
-                body.style.display = 'block';
-                body.classList.add('loaded');
-
-                // هنا يمكنك استدعاء دالة تحميل البيانات من script.js
-                if (typeof loadCustomers === 'function') {
-                    loadCustomers();
-                }
-            } else {
-                // المستخدم غير مسجل، نوجهه لصفحة تسجيل الدخول
-                loadingScreen.innerHTML = '<div style="text-align: center;"><i class="fas fa-lock fa-3x"></i><p style="margin-top: 15px;">يجب تسجيل الدخول للمتابعة</p></div>';
-                setTimeout(() => {
-                    window.location.href = './login.html';
-                }, 1000);
-            }
-        });
-
-        // دالة تسجيل الخروج
-        function logout() {
-            auth.signOut().then(() => {
-window.location.href = './login.html';
-            }).catch((error) => {
-                console.error("Error signing out:", error);
-            });
-        }
-    </script>
-
-    <!-- استدعاء ملف سكربت النظام -->
-    <script src="script.js"></script>
-    <script>
-    // PWA Install Prompt
-    let deferredPrompt;
-    let installButton = null;
-    
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        
-        // ✅ إنشاء الزر مرة واحدة فقط
-        if (installButton) return;
-        
-        installButton = document.createElement('button');
-        installButton.id = 'installPWA';
-        installButton.innerHTML = '<i class="fas fa-download"></i> تثبيت';
-        installButton.className = 'btn btn-success';
-        installButton.style.cssText = `
-            padding: 8px 16px; font-size: 14px; border-radius: 8px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white; border: none; cursor: pointer; margin-left: 10px;
-        `;
-        
-        installButton.onclick = async () => {
-            if (deferredPrompt) {
-                installButton.style.display = 'none';
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    console.log('✅ تم تثبيت التطبيق');
-                }
-                deferredPrompt = null;
-            }
-        };
-        
-        // ✅ إضافة الزر في header
-        setTimeout(() => {
-            const topBar = document.querySelector('.top-bar > div:last-child');
-            if (topBar && !document.getElementById('installPWA')) {
-                topBar.insertBefore(installButton, topBar.firstChild);
-            }
-        }, 500);
-    });
-    
-    // ✅ إخفاء الزر بعد التثبيت
-    window.addEventListener('appinstalled', () => {
-        console.log('✅ PWA مثبت');
-        installButton?.remove();
-    });
-    </script>
-    <div id="toast" class="toast-notification"></div>
-</body>
-
-</html>
+/* ---------- السجلات ---------- */
+const LB={addCustomer:'إضافة زبون',editCustomer:'تعديل زبون',deleteCustomer:'حذف زبون',addPayment:'إضافة دفعة',editPayment:'تعديل دفعة',deletePayment:'حذف دفعة',addDebt:'إضافة دين',editDebt:'تعديل دين',deleteDebt:'حذف دين'};
+function vL(){$('#ttl').textContent='السجلات';$('#v').innerHTML='<div class="card"><table id="lt"></table></div>';
+un.push(col('logs').orderBy('timestamp','desc').limit(80).onSnapshot(s=>{const L=s.docs.map(d=>d.data()).sort((a,b)=>ts(b.timestamp)-ts(a.timestamp));$('#lt').innerHTML=`<thead><tr><th>الوقت<th>العملية<th>المستخدم<th>الزبون<th>التفاصيل</tr></thead><tbody>${L.map(l=>`<tr><td data-l="الوقت">${new Date(ts(l.timestamp)).toLocaleString('ar-EG')}<td data-l="العملية"><span class="bd ${/delete|حذف/.test(l.action)?'r':/edit|تعديل/.test(l.action)?'w':'o'}">${esc(LB[l.action]||l.action)}</span><td data-l="المستخدم" class="mu">${esc(l.userEmail)}<td data-l="الزبون" style="font-weight:700">${esc(l.customerName)}<td data-l="التفاصيل" class="mu">${esc(Object.entries(l.details||{}).filter(([k])=>!/customerName/.test(k)).map(([k,v])=>v).filter(Boolean).join(' · '))}</tr>`).join('')||'<tr><td colspan="5" class="em">لا توجد سجلات</tr>'}</tbody>`}))}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')})
+</script></body></html>
